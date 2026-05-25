@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お金の使い方・16タイプ診断 | オープンキャンパス</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Canvas Confetti for Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'Noto Sans JP', 'sans-serif'],
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-slow': 'pulse 2.5s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* スムーズなフェードトランジション用 */
+        .page-transition {
+            transition: all 0.4s ease-in-out;
+        }
+        /* スクロールバーの非表示 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.4);
+            border-radius: 10px;
+        }
+        /* ネオンな影 */
+        .neon-shadow {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+        .neon-text {
+            text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between font-sans selection:bg-indigo-500 selection:text-white">
+
+    <!-- 背景グラデーション・装飾デコレーション -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600 rounded-full blur-[120px] opacity-20"></div>
+        <div class="absolute top-1/3 -right-20 w-80 h-80 bg-rose-600 rounded-full blur-[100px] opacity-15"></div>
+        <div class="absolute -bottom-20 left-1/3 w-96 h-96 bg-emerald-600 rounded-full blur-[130px] opacity-15"></div>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="relative z-10 w-full max-w-md mx-auto px-6 pt-6 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-rose-500 flex items-center justify-center shadow-lg">
+                <i class="fa-solid fa-coins text-white text-sm"></i>
+            </div>
+            <span class="font-extrabold text-sm tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-rose-400">MONEY STYLE TYPE</span>
+        </div>
+        <button onclick="openAllTypesModal()" class="text-xs bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-slate-300 px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-book-open"></i> 全16タイプ一覧
+        </button>
+    </header>
+
+    <!-- メインコンテンツ領域 -->
+    <main class="relative z-10 flex-grow w-full max-w-md mx-auto px-4 py-6 flex flex-col justify-center">
+        
+        <!-- 1. ホーム画面 (Welcome) -->
+        <div id="screen-welcome" class="page-transition flex flex-col items-center text-center space-y-6 px-2">
+            <div class="space-y-2">
+                <div class="inline-block bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-bold px-3 py-1 rounded-full animate-pulse-slow">
+                    🏫 大学オープンキャンパス特別企画
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight leading-tight pt-2">
+                    お金の使い方<br>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-rose-400 neon-text text-4xl">16タイプ診断</span>
+                </h1>
+                <p class="text-slate-400 text-sm max-w-xs mx-auto">
+                    普段の買い物のクセから、あなたの隠れた「消費キャラ」をMBTI風に分析！
+                </p>
+            </div>
+
+            <!-- メインビジュアル -->
+            <div class="relative w-64 h-64 flex items-center justify-center my-2">
+                <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500 to-rose-500 rounded-full opacity-10 animate-pulse-slow"></div>
+                <div class="w-48 h-48 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col items-center justify-center gap-4 neon-shadow">
+                    <div class="flex gap-2">
+                        <span class="text-3xl font-black text-indigo-400 animate-bounce-slow" style="animation-delay: 0s">T</span>
+                        <span class="text-3xl font-black text-rose-400 animate-bounce-slow" style="animation-delay: 0.2s">L</span>
+                        <span class="text-3xl font-black text-emerald-400 animate-bounce-slow" style="animation-delay: 0.4s">V</span>
+                        <span class="text-3xl font-black text-amber-400 animate-bounce-slow" style="animation-delay: 0.6s">F</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 px-4 leading-relaxed">
+                        「みんなと同じが良い？」<br>「飽きたらメルカリ？」
+                    </p>
+                </div>
+                <div class="absolute -bottom-3 -right-3 bg-rose-500 text-white text-xs font-black px-3 py-1.5 rounded-lg rotate-12 shadow-lg">
+                    スマホで30秒！
+                </div>
+            </div>
+
+            <!-- イントロダクションガイダンス -->
+            <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl p-4 text-left w-full text-xs space-y-2.5">
+                <div class="flex gap-2.5 items-start">
+                    <span class="text-rose-400 pt-0.5"><i class="fa-solid fa-circle-info"></i></span>
+                    <p class="text-slate-300 leading-relaxed">
+                        <strong>遊び方：</strong> 4つのカンタンな2択の質問に直感で答えるだけ！
+                    </p>
+                </div>
+                <div class="flex gap-2.5 items-start">
+                    <span class="text-indigo-400 pt-0.5"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <p class="text-slate-300 leading-relaxed">
+                        あなたの消費は<strong>「所有派（ソリッド）」</strong>？それとも今最先端の<strong>「利用派（リキッド）」</strong>？診断後の講義に繋がる結果が出現！
+                    </p>
+                </div>
+            </div>
+
+            <!-- スタートボタン -->
+            <button onclick="startQuiz()" class="w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-rose-500 hover:opacity-90 active:scale-[0.98] text-white font-bold py-4 px-8 rounded-2xl shadow-xl transition-all text-base flex items-center justify-center gap-2">
+                診断をスタートする <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+
+        <!-- 2. 質問画面 (Quiz) -->
+        <div id="screen-quiz" class="page-transition hidden flex flex-col space-y-6">
+            <!-- 進捗インジケータ -->
+            <div class="space-y-2">
+                <div class="flex justify-between items-center text-xs text-slate-400">
+                    <span id="quiz-progress-text" class="font-bold text-indigo-400">質問 1 / 4</span>
+                    <span class="bg-slate-900 px-2 py-0.5 rounded-full border border-slate-800" id="quiz-step-indicator">TYPE-Q1</span>
+                </div>
+                <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-300" style="width: 25%"></div>
+                </div>
+            </div>
+
+            <!-- 質問文 -->
+            <div class="text-center py-4">
+                <span class="text-xs bg-indigo-500/10 text-indigo-300 font-bold px-3 py-1 rounded-full uppercase tracking-wider" id="quiz-category">SOCIAL ATTITUDE</span>
+                <h2 id="quiz-question" class="text-xl font-bold mt-3 leading-relaxed text-slate-100">
+                    買い物のとき、どっちの気持ちが強い？
+                </h2>
+            </div>
+
+            <!-- 2択の選択肢ボタン -->
+            <div class="flex flex-col gap-4">
+                <!-- 選択肢 A -->
+                <button onclick="selectOption('A')" id="btn-option-a" class="group relative w-full bg-slate-900 hover:bg-slate-800/80 active:scale-[0.99] border-2 border-slate-800 hover:border-indigo-500/50 p-5 rounded-2xl text-left transition-all duration-200 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 group-hover:bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl transition-all">
+                        <span id="quiz-icon-a">T</span>
+                    </div>
+                    <div class="flex-grow">
+                        <span class="text-[10px] text-indigo-400 font-bold uppercase tracking-wider block" id="quiz-label-a">Option T</span>
+                        <p class="text-sm font-semibold text-slate-200 group-hover:text-white leading-relaxed mt-0.5" id="quiz-text-a">
+                            友達の間で流行ってるものが気になる！SNSでシェアしたい、みんなと合わせたい。
+                        </p>
+                    </div>
+                </button>
+
+                <!-- 選択肢 B -->
+                <button onclick="selectOption('B')" id="btn-option-b" class="group relative w-full bg-slate-900 hover:bg-slate-800/80 active:scale-[0.99] border-2 border-slate-800 hover:border-rose-500/50 p-5 rounded-2xl text-left transition-all duration-200 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/10 group-hover:bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl transition-all">
+                        <span id="quiz-icon-b">A</span>
+                    </div>
+                    <div class="flex-grow">
+                        <span class="text-[10px] text-rose-400 font-bold uppercase tracking-wider block" id="quiz-label-b">Option A</span>
+                        <p class="text-sm font-semibold text-slate-200 group-hover:text-white leading-relaxed mt-0.5" id="quiz-text-b">
+                            人の目は気にしない！自分が「良い」と思ったものをマイペースに買いたい。
+                        </p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- 戻るボタン -->
+            <button onclick="prevStep()" id="btn-prev" class="self-center text-xs text-slate-500 hover:text-slate-300 py-2 flex items-center gap-1 transition-all">
+                <i class="fa-solid fa-arrow-left"></i> ひとつ前の質問に戻る
+            </button>
+        </div>
+
+        <!-- 3. 解析中画面 (Analyzing) -->
+        <div id="screen-analyzing" class="page-transition hidden flex flex-col items-center justify-center text-center space-y-6 py-12">
+            <div class="relative w-24 h-24">
+                <div class="absolute inset-0 rounded-full border-4 border-slate-800"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-t-indigo-500 border-r-rose-500 animate-spin"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                    <i class="fa-solid fa-calculator text-2xl animate-pulse"></i>
+                </div>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-lg font-bold text-slate-200">消費行動データを解析中...</h3>
+                <p class="text-xs text-slate-400">あなたの価値観マトリクスをマッピングしています</p>
+            </div>
+        </div>
+
+        <!-- 4. 結果画面 (Result) -->
+        <div id="screen-result" class="page-transition hidden flex flex-col space-y-6">
+            <!-- 結果のお祝いヘッダー -->
+            <div class="text-center space-y-1">
+                <span class="text-xs bg-gradient-to-r from-indigo-500 to-rose-500 text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                    Diagnosis Result
+                </span>
+                <p class="text-xs text-slate-400 pt-1">あなたのお金の使い方タイプは...</p>
+            </div>
+
+            <!-- メイン結果カード -->
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 relative overflow-hidden neon-shadow">
+                <!-- 装飾用バックグラウンドカラー -->
+                <div id="result-card-bg" class="absolute -right-16 -top-16 w-32 h-32 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                <!-- 4文字のアルファベット & アイコン -->
+                <div class="flex justify-between items-start">
+                    <div class="space-y-1">
+                        <div id="result-code" class="text-5xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-rose-400">
+                            TLVF
+                        </div>
+                        <div id="result-group" class="text-xs font-bold text-indigo-400">
+                            ①【T】みんなと楽しむトレンド系
+                        </div>
+                    </div>
+                    <div id="result-icon-container" class="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-2xl text-indigo-400">
+                        <i id="result-icon" class="fa-solid fa-fire animate-pulse-slow"></i>
+                    </div>
+                </div>
+
+                <!-- タイプの称号と説明文 -->
+                <div class="mt-6 space-y-3">
+                    <h2 id="result-title" class="text-xl font-black text-slate-100 leading-snug">
+                        秒でバズるイベントお祭り人間
+                    </h2>
+                    <p id="result-desc" class="text-xs text-slate-300 leading-relaxed bg-slate-950/50 p-4 rounded-xl border border-slate-800/50">
+                        トレンドの体験やイベントが大好き！ノリとエモさで生きており、一瞬一瞬のワクワクに全力で投資します。
+                    </p>
+                </div>
+
+                <!-- リキッド/ソリッドの度合い -->
+                <div class="mt-6 pt-5 border-t border-slate-800 space-y-3">
+                    <div class="flex justify-between text-xs font-bold">
+                        <span class="text-rose-400 flex items-center gap-1"><i class="fa-solid fa-droplet"></i> リキッド度 (利用派)</span>
+                        <span class="text-indigo-400 flex items-center gap-1"><i class="fa-solid fa-cube"></i> ソリッド度 (所有派)</span>
+                    </div>
+                    
+                    <!-- 進捗メーター -->
+                    <div class="relative w-full h-4 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                        <div id="liquid-bar" class="absolute left-0 top-0 h-full bg-gradient-to-r from-rose-500 to-purple-500 transition-all duration-1000" style="width: 70%"></div>
+                        <div id="solid-bar" class="absolute right-0 top-0 h-full bg-gradient-to-l from-indigo-500 to-purple-500 transition-all duration-1000" style="width: 30%"></div>
+                    </div>
+
+                    <div class="flex justify-between text-[11px] text-slate-400 px-1">
+                        <span id="liquid-percent">70%</span>
+                        <span id="solid-percent">30%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 大学の講義への架け橋 (ミニ勉強パート) -->
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-md bg-rose-500/10 text-rose-400 flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </span>
+                    <span class="text-xs font-bold text-slate-200">オープンキャンパス特別解説</span>
+                </div>
+                
+                <h4 class="text-sm font-bold text-slate-100">
+                    「リキッド消費」の時代ってなぁに？
+                </h4>
+                
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    スマホやサブスク、メルカリが当たり前になった現代、みんなのお金の使い方は<strong>「水（リキッド）」</strong>のように形を変え、一時的に利用するスタイルに激変しています。
+                    対するお父さん世代は、車や家を買い、長く大切に持つ<strong>「氷（ソリッド）」</strong>の消費でした。
+                </p>
+
+                <div class="bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-3 text-[11px] text-indigo-300 leading-relaxed">
+                    <i class="fa-solid fa-star mr-1"></i> <strong>ここが本日の講義のポイント！</strong><br>
+                    企業はどうやって「モノを持たない」みんなに価値を届けようとしているのか？この後のプレゼンでバッチリ解決します！
+                </div>
+            </div>
+
+            <!-- アクションエリア（シェア、やり直し） -->
+            <div class="flex flex-col gap-3">
+                <button onclick="copyResultText()" class="w-full bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 active:scale-[0.98] text-slate-200 font-bold py-3.5 px-6 rounded-2xl transition-all text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-copy"></i> 結果をコピーして友達にシェアする
+                </button>
+                <button onclick="resetQuiz()" class="w-full bg-slate-950 hover:bg-slate-900 border border-dashed border-slate-800 hover:border-indigo-500/50 active:scale-[0.98] text-slate-400 hover:text-slate-200 py-3 rounded-2xl transition-all text-xs flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度診断する
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- モーダル：16タイプ図鑑一覧 -->
+    <div id="modal-all-types" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden transition-opacity duration-300 opacity-0 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md max-h-[80vh] rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+            <!-- モーダルヘッダー -->
+            <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-slate-900/50 sticky top-0">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-indigo-400"></i>
+                    <h3 class="font-extrabold text-sm text-slate-100">お金の使い方 16タイプ図鑑</h3>
+                </div>
+                <button onclick="closeAllTypesModal()" class="w-8 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <!-- モーダルボディ（スクロール可能） -->
+            <div class="p-4 overflow-y-auto space-y-6 text-xs" id="all-types-list-container">
+                <!-- JSで動的に追加されます -->
+            </div>
+        </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-indigo-500/30 text-indigo-300 px-5 py-3 rounded-full text-xs font-bold shadow-2xl flex items-center gap-2 pointer-events-none opacity-0 transition-opacity duration-300">
+        <i class="fa-solid fa-circle-check text-indigo-400"></i> <span id="toast-text">コピーしました！</span>
+    </div>
+
+    <!-- フッター -->
+    <footer class="relative z-10 w-full max-w-md mx-auto px-6 py-6 text-center text-[10px] text-slate-600 space-y-1">
+        <p>© 2026 University Open Campus - Strategic Business Presentation</p>
+        <p>「所有」から「利用」へ。リキッド消費時代のブランド戦略</p>
+    </footer>
+
+    <script>
+        /* -------------------------------------------------------------
+           データ定義
+        ------------------------------------------------------------- */
+        const quizData = [
+            {
+                category: "SOCIAL ATTITUDE (社会性)",
+                step: "Q1",
+                question: "買い物のとき、どっちの気持ちが強い？",
+                optionA: {
+                    code: "T",
+                    label: "Option T",
+                    icon: "<i class='fa-solid fa-users'></i>",
+                    text: "友達の間で流行ってるものが気になる！SNSでシェアしたい、みんなと合わせたい。"
+                },
+                optionB: {
+                    code: "A",
+                    label: "Option A",
+                    icon: "<i class='fa-solid fa-user-lock'></i>",
+                    text: "人の目は気にしない！自分が「良い」と思ったものをマイペースに買いたい。"
+                }
+            },
+            {
+                category: "CONSUMPTION OBJECT (消費対象)",
+                step: "Q2",
+                question: "お金を使うなら、どっちがワクワクする？",
+                optionA: {
+                    code: "S",
+                    label: "Option S",
+                    icon: "<i class='fa-solid fa-bag-shopping'></i>",
+                    text: "服、スニーカー、グッズなど「形に残るモノ」を買って、自分の部屋に置きたい！"
+                },
+                optionB: {
+                    code: "L",
+                    label: "Option L",
+                    icon: "<i class='fa-solid fa-music'></i>",
+                    text: "ライブ、旅行、サブスク、美味しいご飯など「その場の体験やデータ」にお金を使いたい！"
+                }
+            },
+            {
+                category: "DECISION CRITERIA (決断基準)",
+                step: "Q3",
+                question: "買うときの「最後の決め手」は？",
+                optionA: {
+                    code: "V",
+                    label: "Option V",
+                    icon: "<i class='fa-solid fa-heart-crack'></i>",
+                    text: "とにかく見た目が好み！一目惚れ、推し活、エモさ、ビジュアル重視！"
+                },
+                optionB: {
+                    code: "C",
+                    label: "Option C",
+                    icon: "<i class='fa-solid fa-calculator'></i>",
+                    text: "損したくない！レビューをめっちゃ調べる、スペックや値段を比較して合理的に決める。"
+                }
+            },
+            {
+                category: "POST-PURCHASE RELATION (購入後関係)",
+                step: "Q4",
+                question: "買ったあとの「愛着の長さ」は？",
+                optionA: {
+                    code: "K",
+                    label: "Option K",
+                    icon: "<i class='fa-solid fa-shield-heart'></i>",
+                    text: "じっくり考えて計画的に買う。一度買ったら飽きずに長く大事に使う。"
+                },
+                optionB: {
+                    code: "F",
+                    label: "Option F",
+                    icon: "<i class='fa-solid fa-recycle'></i>",
+                    text: "その場のノリや直感で買う。熱しやすく冷めやすい。飽きたらメルカリで売ればいいや！"
+                }
+            }
+        ];
+
+        const types = {
+            "TSVK": { 
+                title: "一途なトレンドフォロワー", 
+                desc: "みんなと同じモノを、長く大切に愛する王道派！トレンドに極めて敏感でありながら、一度手に入れたお気に入りのモノには深い愛着を持ち、丁寧に使い続ける素晴らしい一途さを持っています。", 
+                group: "①【T】みんなと楽しむトレンド系", 
+                icon: "fa-users", 
+                accentColor: "indigo" 
+            },
+            "TSVF": { 
+                title: "一目惚れ多発のトレンドハンター", 
+                desc: "みんなが持ってる可愛いモノを直感で即買い！フットワークが軽く時代の流れをいち早くキャッチしますが、次のワクワクへすぐに目移りしちゃう愛嬌のあるトレンドスターです。", 
+                group: "①【T】みんなと楽しむトレンド系", 
+                icon: "fa-wand-magic-sparkles", 
+                accentColor: "pink" 
+            },
+            "TLVF": { 
+                title: "秒でバズるイベントお祭り人間", 
+                desc: "トレンドの体験やイベントが大好き！ノリとエモさで生きており、一瞬一瞬のワクワク感や友達との思い出づくりに全力でお金を投資する、究極のアクティブ系です。", 
+                group: "①【T】みんなと楽しむトレンド系", 
+                icon: "fa-fire", 
+                accentColor: "rose" 
+            },
+            "TLVC": { 
+                title: "みんなのまとめ役インフルエンサー", 
+                desc: "話題の最新スポットや流行りを賢く・コスパ良くリサーチし、みんなをエスコートして楽しませるプロフェッショナル。情報感度と効率性を両立する頼れるリーダーです。", 
+                group: "①【T】みんなと楽しむトレンド系", 
+                icon: "fa-bullhorn", 
+                accentColor: "emerald" 
+            },
+            "ASVK": { 
+                title: "美学の塊・孤高のコレクター", 
+                desc: "自分の世界観に完璧に合うモノを一途に集めて、大好きな部屋を構築するマイペースこだわり派。流行や他人の評価よりも、自分の『好き』を何よりも尊びます。", 
+                group: "②【A】わが道をいくこだわり系", 
+                icon: "fa-gem", 
+                accentColor: "purple" 
+            },
+            "ASVF": { 
+                title: "熱しやすく冷めやすいロマンチスト", 
+                desc: "ビジュアル重視で『これだ！』と衝撃を受けてガッと買い集めるけれど、突然情熱がクールダウンすることも。でもその一瞬のエモいロマンに囲まれることを愛しています。", 
+                group: "②【A】わが道をいくこだわり系", 
+                icon: "fa-heart", 
+                accentColor: "violet" 
+            },
+            "ALVF": { 
+                title: "エモさ追求型の芸術家", 
+                desc: "一人の空間で音楽、映画、アート、推しのコンテンツ世界にどっぷりと浸かる瞬間がこの上ない幸せ。目に見えない感覚的な『エモい体験』を一番のエネルギーにしています。", 
+                group: "②【A】わが道をいくこだわり系", 
+                icon: "fa-palette", 
+                accentColor: "fuchsia" 
+            },
+            "ALVC": { 
+                title: "マイペースな隠れ趣味人", 
+                desc: "他人に流されることなく、自分が本当に価値を感じる体験、お気に入りのデジタル配信などのサブスクにだけ、賢くマイペースに投資するスマートな趣味人です。", 
+                group: "②【A】わが道をいくこだわり系", 
+                icon: "fa-mask", 
+                accentColor: "cyan" 
+            },
+            "TSCK": { 
+                title: "ガチガチの堅実レビューオタク", 
+                desc: "みんなが良いと認めた大ヒット製品を、スペック比較やレビューを納得いくまで調べ尽くし、最安値で確実に手に入れる。買い物における絶対的失敗ゼロを誇る賢者です。", 
+                group: "③【C】失敗したくないガチ効率系", 
+                icon: "fa-magnifying-glass-chart", 
+                accentColor: "teal" 
+            },
+            "TSCF": { 
+                title: "メルカリ使いこなしマスター", 
+                desc: "トレンドのモノは欲しいけれど、絶対に損はしたくない！最初から『メルカリで売る前提』で綺麗にモノを使い、飽きたら即時売却して次の資金に回す、超絶スマートな循環消費者です。", 
+                group: "③【C】失敗したくないガチ効率系", 
+                icon: "fa-recycle", 
+                accentColor: "green" 
+            },
+            "TLCK": { 
+                title: "コスパ最強のイベパパフォーマー", 
+                desc: "友達とのイベントや遊び、旅行も、各種クーポンや割引特典、効率の良い予約方法をフル活用し、最高に賢く・一番お得にエンジョイできるプロの企画者です。", 
+                group: "③【C】失敗したくないガチ効率系", 
+                icon: "fa-ticket", 
+                accentColor: "amber" 
+            },
+            "TLCF": { 
+                title: "ノリの良いタイパ主義者", 
+                desc: "友達との遊びにはノリよく乗っかり楽しむ！でも、手元に残る余分なモノや荷物は買わず、サブスクやその場の体験だけでスマートに完結させる抜群にフットワークの軽い現代っ子です。", 
+                group: "③【C】失敗したくないガチ効率系", 
+                icon: "fa-bolt", 
+                accentColor: "orange" 
+            },
+            "ASCK": { 
+                title: "一生物しか勝たん、職人ミニマリスト", 
+                desc: "流行の波には一切乗らず、自分が本当に信頼した、何年間も壊れずに使える一級の『本物』だけをじっくり計画的に買い揃えていく、非常にストイックでクールなこだわり派です。", 
+                group: "④【A×C】無駄を削ぎ落としたミニマリスト系", 
+                icon: "fa-wrench", 
+                accentColor: "slate" 
+            },
+            "ASCF": { 
+                title: "合理的デジタルリセラー", 
+                desc: "ガジェットやインテリアなど自分のライフスタイルに必要なモノは買いますが、新しい上位モデルが出た瞬間、現在持っているモノを賢く売却してアップデートを続ける、合理的な変革派です。", 
+                group: "④【A×C】無駄を削ぎ落としたミニマリスト系", 
+                icon: "fa-laptop", 
+                accentColor: "blue" 
+            },
+            "ALCK": { 
+                title: "無形資産ガチ勢の賢者", 
+                desc: "形に残る無駄な物質は徹底して排除！書籍、勉強、自己理解アプリ、習いごとなど、自分自身の頭脳やスキルの成長につながる学びのサブスクだけにスマートに投資し続けます。", 
+                group: "④【A×C】無駄を削ぎ落としたミニマリスト系", 
+                icon: "fa-book-open", 
+                accentColor: "indigo" 
+            },
+            "ALCF": { 
+                title: "超合理的フットワーク軽め人間", 
+                desc: "ミニマリズムの頂点。私物はスマホと必要最低限。モノを買わずにシェア、レンタル、サブスクリプションを100%フル稼働して世界を軽快に駆け巡る、究極のリキッド型人間です。", 
+                group: "④【A×C】無駄を削ぎ落としたミニマリスト系", 
+                icon: "fa-wind", 
+                accentColor: "sky" 
+            }
+        };
+
+        /* -------------------------------------------------------------
+           状態管理 (State)
+        ------------------------------------------------------------- */
+        let currentStep = 0;
+        let answers = []; // 各質問への回答 (A or B)
+
+        /* -------------------------------------------------------------
+           画面コントロール
+        ------------------------------------------------------------- */
+        function showScreen(screenId) {
+            // 全ての画面を非表示に
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-analyzing').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+            
+            // 指定の画面を表示
+            const targetScreen = document.getElementById(screenId);
+            targetScreen.classList.remove('hidden');
+        }
+
+        /* -------------------------------------------------------------
+           クイズ進行ロジック
+        ------------------------------------------------------------- */
+        function startQuiz() {
+            currentStep = 0;
+            answers = [];
+            renderQuizStep();
+            showScreen('screen-quiz');
+        }
+
+        function renderQuizStep() {
+            const data = quizData[currentStep];
+            
+            // プログレス表示の更新
+            document.getElementById('quiz-progress-text').innerText = `質問 ${currentStep + 1} / 4`;
+            document.getElementById('quiz-step-indicator').innerText = `TYPE-${data.step}`;
+            const percent = ((currentStep + 1) / 4) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+            // テキスト差し替え
+            document.getElementById('quiz-category').innerText = data.category;
+            document.getElementById('quiz-question').innerText = data.question;
+
+            // 選択肢Aの調整
+            document.getElementById('quiz-icon-a').innerHTML = data.optionA.icon;
+            document.getElementById('quiz-label-a').innerText = data.optionA.label;
+            document.getElementById('quiz-text-a').innerText = data.optionA.text;
+
+            // 選択肢Bの調整
+            document.getElementById('quiz-icon-b').innerHTML = data.optionB.icon;
+            document.getElementById('quiz-label-b').innerText = data.optionB.label;
+            document.getElementById('quiz-text-b').innerText = data.optionB.text;
+
+            // 最初のステップなら「戻る」を非表示に
+            if (currentStep === 0) {
+                document.getElementById('btn-prev').classList.add('invisible');
+            } else {
+                document.getElementById('btn-prev').classList.remove('invisible');
+            }
+        }
+
+        function selectOption(option) {
+            // 回答を保存
+            answers[currentStep] = option;
+
+            if (currentStep < 3) {
+                // 次の質問へ
+                currentStep++;
+                renderQuizStep();
+            } else {
+                // 全問回答完了 -> 解析中を挟んで結果へ
+                calculateResult();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                renderQuizStep();
+            }
+        }
+
+        /* -------------------------------------------------------------
+           結果の計算 & 演出
+        ------------------------------------------------------------- */
+        function calculateResult() {
+            showScreen('screen-analyzing');
+
+            // ⚠️ 先ほどコピーしたWebアプリのURLをここに貼り付けてください
+            const GAS_URL = "ここにコピーしたURLを貼り付け";
+
+            // 1.5秒だけ解析中のローディング演出
+            setTimeout(() => {
+                // 4文字のコードを割り出し
+                const char1 = answers[0] === 'A' ? 'T' : 'A';
+                const char2 = answers[1] === 'A' ? 'S' : 'L';
+                const char3 = answers[2] === 'A' ? 'V' : 'C';
+                const char4 = answers[3] === 'A' ? 'K' : 'F';
+
+                const finalCode = char1 + char2 + char3 + char4;
+                const resultData = types[finalCode];
+
+                if (!resultData) {
+                    alert("予期せぬエラーが発生しました。もう一度お試しください。");
+                    resetQuiz();
+                    return;
+                }
+
+                // 画面要素へ値をセット
+                document.getElementById('result-code').innerText = finalCode;
+                document.getElementById('result-group').innerText = resultData.group;
+                document.getElementById('result-title').innerText = resultData.title;
+                document.getElementById('result-desc').innerText = resultData.desc;
+                
+                document.getElementById('result-icon').className = `fa-solid ${resultData.icon} animate-pulse-slow`;
+
+                // リキッド度・ソリッド度算出ロジック
+                let liquidScore = 15;
+                if (char2 === 'L') liquidScore += 35;
+                if (char4 === 'F') liquidScore += 35;
+                if (char3 === 'C') liquidScore += 15;
+
+                const solidScore = 100 - liquidScore;
+
+                document.getElementById('liquid-bar').style.width = `${liquidScore}%`;
+                document.getElementById('solid-bar').style.width = `${solidScore}%`;
+                document.getElementById('liquid-percent').innerText = `${liquidScore}%`;
+                document.getElementById('solid-percent').innerText = `${solidScore}%`;
+
+                // 🚀 【追加】Googleスプレッドシートへデータを送信する処理
+                if (GAS_URL && GAS_URL !== "https://script.google.com/macros/s/AKfycbwYPGYHBAXO8EHc1opHlJLZoliLcuDqg0LPqS3Ei9Y9xaJDRbyibF7GoUEZOuO8VIqY/exec") {
+                    fetch(GAS_URL, {
+                        method: "POST",
+                        mode: "no-cors", // クロスドメインエラー回避
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            code: finalCode,
+                            title: resultData.title,
+                            liquidScore: liquidScore,
+                            solidScore: solidScore
+                        })
+                    }).catch(err => console.error("データ送信エラー:", err));
+                }
+
+                // 結果画面表示
+                showScreen('screen-result');
+
+                // 華やかな紙吹雪でお祝い
+                triggerConfetti();
+
+            }, 1500);
+        }
+        function triggerConfetti() {
+            const duration = 2 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#6366f1', '#ec4899', '#3b82f6']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#6366f1', '#ec4899', '#3b82f6']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        function resetQuiz() {
+            showScreen('screen-welcome');
+        }
+
+        /* -------------------------------------------------------------
+           ユーティリティ (トースト・コピー)
+        ------------------------------------------------------------- */
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        function copyResultText() {
+            const code = document.getElementById('result-code').innerText;
+            const title = document.getElementById('result-title').innerText;
+            const group = document.getElementById('result-group').innerText;
+            
+            const shareText = `【お金の使い方・16タイプ診断】\n私の診断結果は【${code} : ${title}】でした！\n（${group}）\n\n#オープンキャンパス #リキッド消費 #大学講義`;
+            
+            // iFrame対応のコピー処理
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = shareText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast("結果をコピーしました！友達に送ろう！");
+            } catch (err) {
+                showToast("コピーに失敗しました。画面をスクショしてね！");
+            } finally {
+                document.body.removeChild(tempTextarea);
+            }
+        }
+
+        /* -------------------------------------------------------------
+           タイプ一覧モーダル管理
+        ------------------------------------------------------------- */
+        function openAllTypesModal() {
+            const modal = document.getElementById('modal-all-types');
+            const container = document.getElementById('all-types-list-container');
+            container.innerHTML = ''; // クリア
+
+            // タイプをグループ化、もしくは単純にループ出力
+            // グループ見出しをつけて出力すると親切
+            const groups = {
+                "①【T】みんなと楽しむトレンド系": [],
+                "②【A】わが道をいくこだわり系": [],
+                "③【C】失敗したくないガチ効率系": [],
+                "④【A×C】無駄を削ぎ落としたミニマリスト系": []
+            };
+
+            for (const [code, details] of Object.entries(types)) {
+                if (groups[details.group]) {
+                    groups[details.group].push({ code, ...details });
+                }
+            }
+
+            for (const [groupName, items] of Object.entries(groups)) {
+                const groupSection = document.createElement('div');
+                groupSection.className = 'space-y-3';
+                
+                const heading = document.createElement('h4');
+                heading.className = 'font-bold text-slate-100 text-xs border-l-2 border-indigo-500 pl-2 py-0.5';
+                heading.innerText = groupName;
+                groupSection.appendChild(heading);
+
+                const listGrid = document.createElement('div');
+                listGrid.className = 'grid grid-cols-1 gap-2.5';
+
+                items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-slate-950/80 p-3 rounded-xl border border-slate-800/80 flex gap-3 items-start';
+                    card.innerHTML = `
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/10 flex items-center justify-center text-indigo-400 text-sm flex-shrink-0">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="font-extrabold text-xs text-indigo-400 tracking-wider">${item.code}</span>
+                                <span class="font-bold text-slate-200 text-xs">${item.title}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">${item.desc}</p>
+                        </div>
+                    `;
+                    listGrid.appendChild(card);
+                });
+
+                groupSection.appendChild(listGrid);
+                container.appendChild(groupSection);
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function closeAllTypesModal() {
+            const modal = document.getElementById('modal-all-types');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
